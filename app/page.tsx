@@ -1,4 +1,4 @@
-// v=about-window-card-v2-cachebreak-v999999
+// v=hero-desk-image-v100001
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -61,8 +61,8 @@ export default function Home() {
       {/* Landing First Screen - 100% Full-Bleed Masterpiece Sunset Artwork */}
       <section className="relative w-full h-screen overflow-hidden bg-[#090b12] flex items-center justify-center">
         <img 
-          src="/hero-sunset-v999.png?v=999" 
-          alt="Developer Workspace Sunset Artwork" 
+          src="/hero-desk-v100.jpg?v=100" 
+          alt="Developer Workspace Dark Desk Artwork" 
           className="w-full h-full object-cover object-center"
         />
         {/* Overlay container - sits above image, holds all floating widgets */}
