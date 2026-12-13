@@ -23,7 +23,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
   }, [isOpen]);
 
   const handleCopyLink = () => {
-    navigator.clipboard.writeText("https://aniketupadhyay.dev/resume.pdf");
+    navigator.clipboard.writeText("https://aniket-upadhyay.online/resume.pdf");
     alert("Resume link copied to clipboard!");
   };
 
@@ -59,7 +59,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 {/* Actions */}
                 <div className="flex items-center gap-2">
                   <a
-                    href="/resume.pdf"
+                    href="/resume.pdf?v=202612"
                     download="Aniket_Upadhyay_Resume.pdf"
                     className="p-2 rounded-lg hover:bg-white/5 text-zinc-400 hover:text-white transition-colors cursor-pointer"
                     title="Download PDF"
@@ -96,7 +96,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             {/* Document Frame Content */}
             <div className="flex-1 bg-zinc-950/80 relative flex items-center justify-center p-4">
               <iframe
-                src="/resume.pdf#toolbar=0"
+                src="/resume.pdf?v=202612#toolbar=0"
                 className="w-full h-full rounded-lg border border-white/5 shadow-2xl"
                 title="Aniket Upadhyay Resume"
               />
@@ -106,7 +106,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             <div className="px-6 py-3 border-t border-white/5 bg-[#050505]/95 flex items-center justify-between text-[10px] text-zinc-500 font-mono">
               <span>SECURED ADMIN CREDENTIALS ACTIVE</span>
               <a
-                href="/resume.pdf"
+                href="/resume.pdf?v=202612"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1 hover:text-white transition-colors"

@@ -130,7 +130,7 @@ export function ModalWindow({ id, title, size = "lg", children }: ModalWindowPro
                 {/* Top Action / Download PDF for Resume */}
                 {id === "resume" ? (
                   <a
-                    href="/resume.pdf"
+                    href="/resume.pdf?v=202612"
                     download="Aniket_Upadhyay_Resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
