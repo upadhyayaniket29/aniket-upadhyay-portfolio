@@ -1,4 +1,4 @@
-// v=resume-updated-202612-v100002
+// v=intro-techstack-resume-sync-v100003
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -111,25 +111,33 @@ export default function Home() {
             <span className="text-[10px] font-mono tracking-widest text-zinc-500 uppercase">Core Technologies & Stack</span>
             <div className="flex flex-wrap gap-2 sm:gap-2.5">
               {[
-                "C++ (DSA)",
+                "C++",
                 "JavaScript",
-                "TypeScript",
+                "Python",
+                "SQL",
                 "React.js",
-                "Next.js 15",
                 "Tailwind CSS",
+                "Redux",
+                "HTML5 & CSS3",
                 "Node.js",
                 "Express.js",
+                "REST APIs",
                 "MongoDB",
                 "MySQL",
-                "SQL",
-                "Python",
-                "Java",
-                "Git & GitHub",
+                "Vector Databases",
+                "Generative AI",
+                "LLMs & RAG",
+                "Agentic AI",
+                "Prompt Engineering",
                 "Docker",
-                "REST APIs",
-                "Redux Toolkit",
-                "Three.js",
+                "Kubernetes",
+                "Git & GitHub",
+                "GitHub Actions",
+                "AWS",
                 "Vercel",
+                "Postman",
+                "System Design",
+                "DSA",
               ].map((tech) => (
                 <span
                   key={tech}

@@ -78,7 +78,7 @@ export default function AboutWindowCardV2() {
                 paddingTop: "4px",
               }}
             >
-              FULL-STACK DEVELOPER — AI, DISTRIBUTED SYSTEMS & WEB APPS
+              SOFTWARE ENGINEER | FULL STACK DEVELOPER | GENAI
             </p>
           </div>
 
@@ -96,9 +96,9 @@ export default function AboutWindowCardV2() {
             }}
           >
             <p style={{ margin: 0 }}>
-              Software engineer specializing in high-performance web applications, distributed infrastructure, and full-stack systems. Builds low-latency services, real-time data pipelines, and developer tooling in{" "}
-              <span style={{ color: "#ffffff", fontWeight: 600 }}>TypeScript, Next.js 15, React, C++,</span> and{" "}
-              <span style={{ color: "#ffffff", fontWeight: 600 }}>Python</span> — bridging complex backend architectures with sleek, intuitive user interfaces.
+              B.Tech Computer Science &amp; Design graduate building full-stack web apps, REST APIs, real-time systems, and AI-powered applications. Experienced with{" "}
+              <span style={{ color: "#ffffff", fontWeight: 600 }}>React, Node.js, Express.js, MongoDB, SQL, Docker, C++,</span> and{" "}
+              <span style={{ color: "#ffffff", fontWeight: 600 }}>Python</span> — plus GenAI workflows including RAG, embeddings, vector databases, and LLMs.
             </p>
           </div>
 
@@ -157,7 +157,7 @@ export default function AboutWindowCardV2() {
                 <Github className="w-3.5 h-3.5" />
               </a>
               <a
-                href="https://linkedin.com/in/aniketupadhyay"
+                href="https://www.linkedin.com/in/aniket-upadhyay-02ba07222/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-1.5 rounded-lg hover:bg-white/10 hover:text-white transition-all duration-200"
