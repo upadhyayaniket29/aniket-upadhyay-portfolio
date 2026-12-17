@@ -31,8 +31,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Aniket Upadhyay | Senior Full Stack Engineer",
-  description: "Personal Developer Platform of Aniket Upadhyay, Senior Full Stack Engineer at Vercel. Crafting clean architectures, 3D WebGL environments, and production-grade products.",
+  title: "Aniket Upadhyay | Full Stack Developer",
+  description: "Personal Developer Platform of Aniket Upadhyay, Full Stack Developer. Crafting clean architectures, 3D WebGL environments, and production-grade products.",
   icons: {
     icon: [
       { url: "/favicon.ico" },

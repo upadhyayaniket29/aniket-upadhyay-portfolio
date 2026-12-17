@@ -49,7 +49,7 @@ export default function ContactModalContent() {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-between py-5 border-b border-white/5 group hover:bg-white/[0.02] transition-colors -mx-6 px-6 cursor-pointer"
+            className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between py-5 border-b border-white/5 group hover:bg-white/[0.02] transition-colors -mx-4 px-4 sm:-mx-6 sm:px-6 cursor-pointer"
           >
             <div className="flex items-center gap-4">
               {link.icon}
@@ -57,7 +57,7 @@ export default function ContactModalContent() {
                 {link.label}
               </span>
             </div>
-            <span className="text-xs font-mono text-zinc-500 group-hover:text-zinc-300 transition-colors">
+            <span className="text-xs break-all font-mono text-zinc-400 group-hover:text-zinc-300 transition-colors">
               {link.value}
             </span>
           </a>

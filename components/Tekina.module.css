@@ -1,0 +1,77 @@
+.shell {
+  display:grid;
+  grid-template-columns: 27% minmax(0,1fr);
+  gap:24px;
+  background:linear-gradient(125deg,#211d19,#171717 42%);
+  padding:22px;
+  border-radius:18px;
+  border:1px solid #ffffff12;
+  border-top-color:#ffffff35;
+  box-shadow:0 10px 28px #0009;
+  scroll-margin-top:80px;
+}
+.bio {display:flex;flex-direction:column;gap:14px}
+.bio small,.portrait span {
+  font:11px var(--font-mono),monospace;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:#b7afa7;
+}
+.bio h2 {font:400 clamp(34px,4.4vw,46px)/1.1 Instrument,serif;letter-spacing:-.03em;margin-top:6px}
+.bio em {color:#ff9a45}
+.portrait {
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  border-radius:13px;
+  background:linear-gradient(145deg,#ffc586,#eb6e00 62%,#873300);
+  isolation:isolate;
+}
+.portrait img {
+  width:100%;height:100%;position:absolute;object-fit:cover;object-position:50% 44%;
+  mix-blend-mode:multiply;filter:brightness(1.55);
+}
+.portrait::after {
+  content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,#0001 0 1px,transparent 1px 4px),linear-gradient(transparent 73%,#0008);
+  z-index:-1;
+}
+.portrait span {
+  position:absolute;bottom:12px;left:12px;color:white;
+  padding:7px 10px;border-radius:8px;background:#101010dc;font-size:10px;
+}
+.portrait span::before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#9aeaae;margin-right:7px;box-shadow:0 0 9px #80ffa770}
+.console {
+  display:flex;flex-direction:column;min-width:0;background:#0d0d0d;
+  border:1px solid #ffffff0d;border-radius:16px;box-shadow:inset 0 2px 6px #0009;
+}
+.log {height:258px;overflow:auto;overscroll-behavior:contain;padding:16px;scrollbar-width:thin}
+.log p {
+  width:fit-content;max-width:92%;background:#202020;border-radius:16px 16px 16px 4px;
+  padding:12px 15px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 15px/1.5 Outfit,sans-serif;
+}
+.log p+p {margin-top:12px}
+.log .user {margin-left:auto;background:#48280f;color:#ffd3ad;border-radius:16px 16px 4px 16px}
+.log a {display:flex;align-items:center;gap:4px;color:#ffa358;font-size:13px;margin-top:8px}
+.prompts {display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 14px}
+.shell button {transform:none!important}
+.prompts button {
+  font:400 13px Outfit,sans-serif;padding:6px 10px;color:#c7c3bf;
+  border:1px solid #ffffff21;border-radius:20px;
+}
+.prompts button:hover,.shell button:focus-visible {color:#ffb273;border-color:#eb6e00}
+.shell form {padding:10px;display:flex;align-items:center;gap:7px;border-top:1px solid #ffffff0d}
+.shell input {min-width:0;flex:1;background:#1b1b1b;border-radius:10px;padding:10px 12px;font:400 16px Outfit,sans-serif}
+.shell form button {display:grid;place-items:center;width:40px;height:40px;background:#242424;border-radius:10px}
+.shell form button:last-child {background:#ff9135;color:#140d07}
+.shell button:disabled {opacity:.5}
+.shell :focus-visible {outline:2px solid #ff9135;outline-offset:1px}
+@media(max-width:760px){
+  .shell {grid-template-columns:minmax(0,1fr);gap:14px;padding:14px}
+  .bio {flex-direction:row-reverse;align-items:center;justify-content:flex-end}
+  .portrait {flex:none;width:82px;height:82px}
+  .portrait span {font-size:8px;bottom:0;left:0;right:0;text-align:center;padding:3px;letter-spacing:0}
+  .log {height:235px;padding:12px}
+  .prompts {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:8px 10px}
+  .prompts button {white-space:nowrap}
+}

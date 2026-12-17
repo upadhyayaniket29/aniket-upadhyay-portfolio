@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/api/",
     },
-    sitemap: "https://alexmercer.dev/sitemap.xml",
+    sitemap: "https://aniket-upadhyay.online/sitemap.xml",
   };
 }

@@ -1,0 +1,88 @@
+.archive {isolation:isolate;position:relative;font:400 16px Outfit,sans-serif}
+.archive::before {
+  content:"";position:absolute;inset:-30px -30px 0;
+  z-index:-1;pointer-events:none;
+  background:repeating-radial-gradient(ellipse 90% 28% at 85% -6%,transparent 0 9px,#ed893340 10px,transparent 11px 15px);
+  mask:linear-gradient(90deg,transparent 12%,#000 65%,transparent) top/100% 360px no-repeat;
+}
+.archive header {margin:4px 0 28px}
+.archive small,.index {font:500 11px var(--font-mono),monospace;letter-spacing:.13em;color:#aaa}
+.archive small::before {content:"";display:inline-block;background:#eb6e00;width:7px;height:7px;margin-right:10px;border-radius:50%;box-shadow:0 0 10px #eb6e00}
+.archive h2 {font:400 clamp(46px,6vw,78px)/1.14 Instrument,serif;letter-spacing:-.035em;margin:6px 0}
+.archive em {color:#ff9138}
+.archive header p {color:#bbb;font:300 15px Outfit,sans-serif}
+.gallery {container-type:inline-size}
+.grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@container(max-width:920px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container(max-width:586px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card {
+  padding:11px;border-radius:22px;
+  background:linear-gradient(#1d1d1e,#151515);
+  border:1px solid #ffffff0d;border-top-color:#ffffff38;
+  box-shadow:0 6px 18px #0005,inset 0 1px #ffffff09;
+}
+.stage {
+  display:block;position:relative;isolation:isolate;width:100%;aspect-ratio:1.18;
+  border-radius:14px;overflow:hidden;transform:none!important;
+  background:radial-gradient(ellipse at 50% 84%,color-mix(in srgb,var(--tint) 15%,transparent),transparent 68%),#0c0c0d;
+  box-shadow:inset 0 2px 6px #000,0 1px #ffffff0d;
+}
+.stage > * {pointer-events:none}
+.stage::before {content:"";position:absolute;inset:0;background:radial-gradient(#ffffff16 .7px,transparent 1px) 0 0/11px 11px;mask:linear-gradient(black,transparent)}
+.index,.expand {position:absolute;top:14px;left:15px;font-size:10px;color:#aaa}
+.expand {left:auto;right:12px;top:10px;background:#151515c9;color:white;border:1px solid #ffffff26;border-radius:50%;padding:6px;transition:.25s}
+.stage:hover .expand,.stage:focus-visible .expand {background:#eb6e00}
+.gallery :focus-visible {outline:2px solid #ff922e;outline-offset:2px}
+.back,.prints,.glass {position:absolute;left:13%;width:74%;bottom:12%;height:61%}
+.back {border-radius:9% / 13%;background:linear-gradient(135deg,#49494c,#202022);box-shadow:inset 0 2px 1px #ffffff40,0 10px 24px #000a}
+.prints {perspective:700px}
+.paper {
+  position:absolute;top:6%;left:6%;width:48%;height:74%;
+  border:5px solid #edece9;border-radius:8%;
+  box-shadow:0 4px 14px #0009;overflow:hidden;
+  transform:rotate(-7deg);transform-origin:50% 95%;
+  transition:transform .52s cubic-bezier(.2,.85,.25,1.22);
+  background:#eee;
+}
+.paper:first-child {left:49%;transform:rotate(10deg);top:11%}
+.paper:nth-child(2) {left:27%;transform:rotate(2deg);top:7%}
+.paper img {width:100%;height:100%;object-fit:cover;object-position:center}
+.paper:first-child img {transform:scale(1.55);transform-origin:50% 85%;filter:brightness(.86)}
+.paper:last-child {
+  display:flex;align-items:center;flex-direction:column;gap:5%;padding:4% 3% 0;
+  color:var(--tint);
+  background:repeating-linear-gradient(120deg,#ffffff07 0 1px,transparent 1px 7px),radial-gradient(ellipse at top,color-mix(in srgb,var(--tint) 34%,#101010),#101012 75%);
+}
+.paper svg {width:34%;height:25%;stroke-width:1.65}
+.paper b {font:400 14px/1 Outfit,sans-serif;color:white;letter-spacing:-.03em}
+.glass {
+  bottom:11%;left:11%;width:78%;height:45%;
+  display:flex;align-items:flex-end;padding:0 0 6% 6%;
+  color:#ffffffcb;backdrop-filter:blur(11px) saturate(.75);
+  background:linear-gradient(115deg,#fff2,transparent 30%,#fff1 55%,transparent 73%),linear-gradient(#ffffff1a,#66666d66 44%,#161619cd 76%,#090909 100%);
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 170' preserveAspectRatio='none'%3E%3Cpath d='M0 20Q0 0 20 0H113C146 0 133 33 168 33H280Q300 33 300 53V150Q300 170 280 170H20Q0 170 0 150Z'/%3E%3C/svg%3E") center/100% 100%;
+  transition:transform .45s;
+  transform-origin:bottom;
+}
+.glass::after {
+  content:"";position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 170' preserveAspectRatio='none'%3E%3Cpath stroke='white' stroke-opacity='.32' stroke-width='2' fill='none' d='M0 20Q0 0 20 0H113C146 0 133 33 168 33H280Q300 33 300 53V150Q300 170 280 170H20Q0 170 0 150Z'/%3E%3C/svg%3E") center/100% 100%;
+}
+.stage:is(:hover,:focus-visible) .paper:first-child {transform:translateY(-21%) rotate(15deg)}
+.stage:is(:hover,:focus-visible) .paper:nth-child(2) {transform:translateY(-31%) rotate(3deg)}
+.stage:is(:hover,:focus-visible) .paper:last-child {transform:translateY(-26%) rotate(-12deg)}
+.stage:is(:hover,:focus-visible) .glass {transform:perspective(400px) rotateX(-23deg)}
+.preview {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#080808;animation:open .28s ease-out}
+@keyframes open {from{opacity:0;scale:.92}}
+.copy {padding:18px 9px 9px}
+.copy h3 {font:500 21px/1.2 Outfit,sans-serif;letter-spacing:-.03em}
+.copy p {color:#bdbdbf;font:300 15px/1.48 Outfit,sans-serif;margin-top:8px}
+.copy>p {min-height:3em}
+.more>div {display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.more span {border:1px solid #ffffff18;border-radius:6px;padding:4px 7px;font:12px Outfit,sans-serif}
+.links {display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff12}
+.links a {display:flex;align-items:center;justify-content:center;gap:6px;font:400 14px Outfit,sans-serif;border-radius:10px;border:1px solid #ffffff20;background:#232323;flex:1;min-height:40px}
+.links a:first-child {color:#ffab68;background:#eb6e0010;border-color:#eb6e0055}
+.links a:hover {border-color:#ff8b33;color:white}
+@media(max-width:640px){.archive::before{inset:-15px}.archive header{margin-bottom:18px}.copy>p{min-height:0}}
+@media(prefers-reduced-motion:reduce){.stage *{animation:none;transition:none}}

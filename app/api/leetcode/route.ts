@@ -5,125 +5,45 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   const username = "upadhyayaniket29";
   try {
-    // Attempt fetching from public LeetCode stats API
-    const res = await fetch(`https://leetcode-stats-api.herokuapp.com/${username}`, {
-      cache: "no-store",
-    });
-
-    if (res.ok) {
-      const data = await res.json();
-      if (data.status === "success") {
-        return NextResponse.json({
-          status: "success",
-          username,
-          totalSolved: data.totalSolved || 185,
-          totalQuestions: data.totalQuestions || 3300,
-          easySolved: data.easySolved || 72,
-          totalEasy: data.totalEasy || 820,
-          mediumSolved: data.mediumSolved || 98,
-          totalMedium: data.totalMedium || 1700,
-          hardSolved: data.hardSolved || 15,
-          totalHard: data.totalHard || 750,
-          acceptanceRate: data.acceptanceRate || 64.2,
-          ranking: data.ranking || 142500,
-          contributionPoints: data.contributionPoints || 450,
-          submissionCalendar: data.submissionCalendar || {},
-        });
-      }
-    }
-
-    // Secondary attempt: direct LeetCode GraphQL endpoint
-    const query = `
-      query getUserProfile($username: String!) {
-        matchedUser(username: $username) {
-          username
-          submitStats {
-            acSubmissionNum {
-              difficulty
-              count
-              submissions
+    const res = await fetch("https://leetcode.com/graphql", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Referer: "https://leetcode.com" },
+      signal: AbortSignal.timeout(5000),
+      next: { revalidate: 600 },
+      body: JSON.stringify({ variables: { username }, query: `
+        query profile($username: String!) {
+          allQuestionsCount { difficulty count }
+          matchedUser(username: $username) {
+            profile { ranking reputation }
+            userCalendar { submissionCalendar }
+            submitStats {
+              acSubmissionNum { difficulty count submissions }
+              totalSubmissionNum { difficulty submissions }
             }
           }
-          profile {
-            ranking
-            reputation
-          }
-        }
-      }
-    `;
-
-    const gqlRes = await fetch("https://leetcode.com/graphql", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Referer: "https://leetcode.com",
-      },
-      body: JSON.stringify({ query, variables: { username } }),
-      cache: "no-store",
+        }` }),
     });
-
-    if (gqlRes.ok) {
-      const gqlData = await gqlRes.json();
-      const user = gqlData?.data?.matchedUser;
-      if (user) {
-        const acStats = user.submitStats?.acSubmissionNum || [];
-        const total = acStats.find((s: any) => s.difficulty === "All")?.count || 185;
-        const easy = acStats.find((s: any) => s.difficulty === "Easy")?.count || 72;
-        const medium = acStats.find((s: any) => s.difficulty === "Medium")?.count || 98;
-        const hard = acStats.find((s: any) => s.difficulty === "Hard")?.count || 15;
-
-        return NextResponse.json({
-          status: "success",
-          username,
-          totalSolved: total,
-          totalQuestions: 3300,
-          easySolved: easy,
-          totalEasy: 820,
-          mediumSolved: medium,
-          totalMedium: 1700,
-          hardSolved: hard,
-          totalHard: 750,
-          acceptanceRate: 64.2,
-          ranking: user.profile?.ranking || 142500,
-          contributionPoints: user.profile?.reputation || 450,
-          submissionCalendar: {},
-        });
-      }
-    }
-
-    // Fallback response if LeetCode API is rate-limited
+    const { data } = await res.json();
+    const user = data.matchedUser;
+    const count = (list: {difficulty:string; count:number; submissions:number}[], level:string) => {
+      const entry = list.find(x => x.difficulty === level);
+      if (!entry) throw new Error("Missing difficulty");
+      return entry;
+    };
+    const solved = user.submitStats.acSubmissionNum;
+    const total = data.allQuestionsCount;
+    const attempts = count(user.submitStats.totalSubmissionNum, "All").submissions;
     return NextResponse.json({
-      status: "fallback",
-      username,
-      totalSolved: 185,
-      totalQuestions: 3300,
-      easySolved: 72,
-      totalEasy: 820,
-      mediumSolved: 98,
-      totalMedium: 1700,
-      hardSolved: 15,
-      totalHard: 750,
-      acceptanceRate: 64.2,
-      ranking: 142500,
-      contributionPoints: 450,
-      submissionCalendar: {},
+      status: "success", username,
+      totalSolved: count(solved,"All").count, totalQuestions: count(total,"All").count,
+      easySolved: count(solved,"Easy").count, totalEasy: count(total,"Easy").count,
+      mediumSolved: count(solved,"Medium").count, totalMedium: count(total,"Medium").count,
+      hardSolved: count(solved,"Hard").count, totalHard: count(total,"Hard").count,
+      acceptanceRate: attempts ? Math.round(count(solved,"All").submissions * 1000 / attempts) / 10 : 0,
+      ranking: user.profile.ranking, contributionPoints: user.profile.reputation,
+      submissionCalendar: JSON.parse(user.userCalendar.submissionCalendar),
     });
-  } catch (error: any) {
-    return NextResponse.json({
-      status: "fallback",
-      username,
-      totalSolved: 185,
-      totalQuestions: 3300,
-      easySolved: 72,
-      totalEasy: 820,
-      mediumSolved: 98,
-      totalMedium: 1700,
-      hardSolved: 15,
-      totalHard: 750,
-      acceptanceRate: 64.2,
-      ranking: 142500,
-      contributionPoints: 450,
-      submissionCalendar: {},
-    });
+  } catch {
+    return NextResponse.json({ status: "offline", username });
   }
 }

@@ -48,7 +48,7 @@ function DockItem({ id, label, icon, mouseX }: DockItemProps) {
   }, []);
 
   const baseSize = isMobile ? 30 : 48;
-  const targetSize = isMobile ? 34 : 56;
+  const targetSize = isMobile ? baseSize : 56;
 
   // Classic macOS Dock magnification
   const distance = useTransform(mouseX, (val: number) => {
@@ -131,7 +131,7 @@ function DockItem({ id, label, icon, mouseX }: DockItemProps) {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onMouseMove={handleMouseMove}
-      tabIndex={0}
+      aria-label={label} role="button" tabIndex={0}
       onFocus={() => setShowTooltip(true)}
       onBlur={() => setShowTooltip(false)}
       whileTap={{ scale: 0.92, transition: { type: "spring", stiffness: 400, damping: 25 } }}
@@ -140,7 +140,7 @@ function DockItem({ id, label, icon, mouseX }: DockItemProps) {
     >
       {/* Main icon boundary containing spring translations */}
       <motion.div
-        style={{ width, height }}
+        style={{ width, height, maxWidth: isMobile ? "min(30px, 10vw - 5.4px)" : undefined, maxHeight: isMobile ? "min(30px, 10vw - 5.4px)" : undefined }}
         animate={{
           x: magneticPos.x,
           y: magneticPos.y + (isHovered ? -2 : 0),

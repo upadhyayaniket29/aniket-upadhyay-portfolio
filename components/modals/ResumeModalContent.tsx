@@ -6,10 +6,18 @@ import { Download, Copy, Check, FileText, Mail, MapPin, Phone, Github, Linkedin,
 export default function ResumeModalContent() {
   const [copied, setCopied] = React.useState(false);
 
-  const handleCopyLink = () => {
-    navigator.clipboard.writeText("https://aniket-upadhyay.online/resume.pdf");
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const [manualLink, setManualLink] = React.useState("");
+  const handleCopyLink = async () => {
+    const link = new URL("/resume.pdf", window.location.origin).href;
+    try {
+      await navigator.clipboard.writeText(link);
+      setManualLink("");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+      setManualLink(link);
+    }
   };
 
   return (
@@ -21,7 +29,7 @@ export default function ResumeModalContent() {
           <span className="text-xs font-mono font-semibold truncate">Aniket_Upadhyay_Resume.pdf</span>
         </div>
 
-        <div className="flex items-center gap-2 w-full sm:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:shrink-0">
           <button
             onClick={handleCopyLink}
             className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg hover:bg-white/10 border border-white/10 text-xs font-mono text-zinc-300 hover:text-white transition-colors cursor-pointer whitespace-nowrap"
@@ -39,10 +47,8 @@ export default function ResumeModalContent() {
             )}
           </button>
           <a
-            href="/resume.pdf?v=202612"
+            href="/resume.pdf"
             download="Aniket_Upadhyay_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-[#eb6e00] hover:bg-[#ff8a1c] text-white text-xs font-mono font-bold transition-all cursor-pointer shadow-[0_0_15px_rgba(235,110,0,0.4)] active:scale-95 whitespace-nowrap"
           >
             <Download className="w-4 h-4 text-white" />
@@ -50,6 +56,12 @@ export default function ResumeModalContent() {
           </a>
         </div>
       </div>
+
+      {manualLink && <label className="block mb-5 text-sm text-zinc-300">
+        Copy this PDF link
+        <input readOnly value={manualLink} onFocus={event => event.target.select()}
+          className="block mt-2 w-full rounded bg-black p-3 text-white select-text"/>
+      </label>}
 
       {/* HTML Resume Container (No fake PDF styling, native blending) */}
       <div className="relative">

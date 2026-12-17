@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useModal } from "../ModalProvider";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, Monitor, Terminal, FileText, BookOpen, Briefcase, Sun, Moon, Sparkles, Command } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -12,7 +13,7 @@ export function CommandPalette() {
   const [results, setResults] = useState<any[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
   const { theme, setTheme } = useTheme();
-  const router = useRouter();
+  const { setActiveModal } = useModal();
   const pathname = usePathname();
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -41,13 +42,13 @@ export function CommandPalette() {
 
   // Static list of actions and pages
   const staticItems = [
-    { id: "home", title: "Home Page", category: "Pages", icon: <Sparkles className="w-4 h-4" />, action: () => router.push("/") },
-    { id: "projects", title: "View Projects", category: "Pages", icon: <Briefcase className="w-4 h-4" />, action: () => router.push("/projects") },
-    { id: "experience", title: "Work Experience", category: "Pages", icon: <FileText className="w-4 h-4" />, action: () => router.push("/experience") },
-    { id: "blog", title: "Read Blog Posts", category: "Pages", icon: <FileText className="w-4 h-4" />, action: () => router.push("/blog") },
-    { id: "books", title: "Books Read & Notes", category: "Pages", icon: <BookOpen className="w-4 h-4" />, action: () => router.push("/books") },
-    { id: "now", title: "Now Page - Focus", category: "Pages", icon: <Terminal className="w-4 h-4" />, action: () => router.push("/now") },
-    { id: "uses", title: "Uses - Setup & Gear", category: "Pages", icon: <Monitor className="w-4 h-4" />, action: () => router.push("/uses") },
+    { id: "home", title: "Home Page", category: "Pages", icon: <Sparkles className="w-4 h-4" />, action: () => { setActiveModal(null); window.scrollTo(0,0); } },
+    { id: "projects", title: "View Projects", category: "Pages", icon: <Briefcase className="w-4 h-4" />, action: () => setActiveModal("projects") },
+    { id: "experience", title: "Work Experience", category: "Pages", icon: <FileText className="w-4 h-4" />, action: () => setActiveModal("experience") },
+    { id: "certificates", title: "Certificates", category: "Pages", icon: <FileText className="w-4 h-4" />, action: () => setActiveModal("certificates") },
+    { id: "books", title: "Books Read & Notes", category: "Pages", icon: <BookOpen className="w-4 h-4" />, action: () => setActiveModal("books") },
+    { id: "now", title: "Now Page - Focus", category: "Pages", icon: <Terminal className="w-4 h-4" />, action: () => setActiveModal("now") },
+    { id: "uses", title: "Uses - Setup & Gear", category: "Pages", icon: <Monitor className="w-4 h-4" />, action: () => setActiveModal("uses") },
     { id: "theme-dark", title: "Switch to Dark Mode", category: "Actions", icon: <Moon className="w-4 h-4" />, action: () => setTheme("dark") },
     { id: "theme-light", title: "Switch to Light Mode", category: "Actions", icon: <Sun className="w-4 h-4" />, action: () => setTheme("light") },
   ];

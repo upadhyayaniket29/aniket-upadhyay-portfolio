@@ -56,6 +56,7 @@
   }
   html {
     scroll-behavior: smooth;
+    scroll-padding-block: 44px calc(100px + env(safe-area-inset-bottom));
   }
   body {
     @apply bg-background text-foreground;

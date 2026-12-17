@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { X, Download } from "lucide-react";
+import { motion } from "framer-motion";
+import { X, ExternalLink } from "lucide-react";
 import { useModal } from "../ModalProvider";
 
 interface ModalWindowProps {
@@ -37,25 +37,17 @@ export function ModalWindow({ id, title, size = "lg", children }: ModalWindowPro
       }
     };
 
-    const handleOutsideClick = (e: MouseEvent) => {
-      // If clicking directly on the backdrop (not on the modal content)
-      if (modalRef.current && !modalRef.current.contains(e.target as Node)) {
-        setActiveModal(null);
-      }
-    };
-
     document.addEventListener("keydown", handleKeyDown);
-    const timer = setTimeout(() => document.addEventListener("click", handleOutsideClick), 100);
+    modalRef.current?.focus({preventScroll:true});
 
     return () => {
       document.body.style.overflow = originalStyle;
       document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener("click", handleOutsideClick);
-      clearTimeout(timer);
+
       
       // Return focus
       if (previousFocus) {
-        previousFocus.focus();
+        previousFocus.focus({preventScroll:true});
       }
     };
   }, [isOpen, setActiveModal]);
@@ -76,25 +68,28 @@ export function ModalWindow({ id, title, size = "lg", children }: ModalWindowPro
   const isFullScreenOnMobile = ["resume", "books", "certificates"].includes(id);
 
   const containerResponsiveClasses = isFullScreenOnMobile
-    ? "sm:relative fixed inset-0 sm:inset-auto max-sm:h-full max-sm:w-full max-sm:rounded-none max-sm:max-h-none sm:max-h-[90vh] sm:rounded-2xl"
-    : "max-sm:fixed max-sm:bottom-0 max-sm:left-0 max-sm:right-0 max-sm:max-h-[85vh] max-sm:rounded-b-none max-sm:rounded-t-2xl sm:max-h-[90vh] sm:rounded-2xl";
+    ? "max-sm:fixed max-sm:inset-x-0 max-sm:top-[34px] max-sm:bottom-0 max-sm:h-[calc(100dvh-34px)] max-sm:w-full max-sm:rounded-none max-sm:max-h-none sm:max-h-[min(90dvh,calc(100dvh-76px))] sm:rounded-2xl"
+    : "max-sm:fixed max-sm:bottom-0 max-sm:left-0 max-sm:right-0 max-sm:max-h-[85vh] max-sm:rounded-b-none max-sm:rounded-t-2xl sm:max-h-[min(90dvh,calc(100dvh-76px))] sm:rounded-2xl";
 
   return (
-    <AnimatePresence>
+    <>
       {isOpen && (
         <div data-lenis-prevent="true" className="fixed inset-0 z-40 overflow-hidden flex items-end sm:items-center justify-center p-0 sm:p-4 md:p-6 select-none">
           {/* Backdrop Blur overlay */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
+            onClick={() => setActiveModal(null)}
             onWheel={handleBackdropWheel}
             className="absolute inset-0 bg-[#050505]/75 backdrop-blur-md pointer-events-auto cursor-default"
           />
 
           {/* Premium Adaptive Window Panel */}
           <motion.div
+            role="dialog"
+            aria-label={title}
+            tabIndex={-1}
             ref={(node) => {
               // @ts-ignore
               modalRef.current = node;
@@ -103,9 +98,8 @@ export function ModalWindow({ id, title, size = "lg", children }: ModalWindowPro
             }}
             initial={{ opacity: 0, scale: 0.97, y: isFullScreenOnMobile ? 0 : 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.97, y: isFullScreenOnMobile ? 0 : 20 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className={`relative w-full ${sizeClasses[size]} ${containerResponsiveClasses} border border-white/10 bg-[#0a0a0a] shadow-2xl flex flex-col overflow-y-auto custom-scrollbar pointer-events-auto scroll-smooth pb-44 sm:pb-36`}
+            className={`sm:relative outline-none w-full ${id === "projects" ? "max-w-[1240px]" : sizeClasses[size]} ${containerResponsiveClasses} border border-white/10 bg-[#0a0a0a] shadow-2xl flex flex-col overflow-y-auto custom-scrollbar pointer-events-auto scroll-smooth pb-44 sm:pb-36`}
           >
             {/* Window Header Top Bar */}
             <div className="sticky top-0 z-50 flex items-center justify-between px-3 sm:px-5 py-2.5 sm:py-3.5 border-b border-white/5 bg-[#050505] select-none shadow-sm pt-[calc(0.75rem+env(safe-area-inset-top))]">
@@ -113,7 +107,7 @@ export function ModalWindow({ id, title, size = "lg", children }: ModalWindowPro
                 <div className="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
                   <button
                     onClick={() => setActiveModal(null)}
-                    className="w-4 h-4 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56] hover:bg-[#ff5f56]/85 transition-colors flex items-center justify-center cursor-pointer group"
+                    className="relative before:absolute before:-inset-3 w-4 h-4 sm:w-3 sm:h-3 rounded-full bg-[#ff5f56] hover:bg-[#ff5f56]/85 transition-colors flex items-center justify-center cursor-pointer group"
                     aria-label="Close modal"
                   >
                     <X className="w-2.5 h-2.5 sm:w-1.5 sm:h-1.5 text-black/60 sm:text-black/40 group-hover:block" />
@@ -127,17 +121,16 @@ export function ModalWindow({ id, title, size = "lg", children }: ModalWindowPro
                   {title}
                 </span>
 
-                {/* Top Action / Download PDF for Resume */}
+                {/* Top Action / View PDF for Resume */}
                 {id === "resume" ? (
                   <a
-                    href="/resume.pdf?v=202612"
-                    download="Aniket_Upadhyay_Resume.pdf"
+                    href="/resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-shrink-0 flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded bg-[#eb6e00] hover:bg-[#ff8a1c] text-white text-[9px] sm:text-[10px] font-mono font-bold transition-all cursor-pointer shadow-[0_0_10px_rgba(235,110,0,0.3)] active:scale-95 whitespace-nowrap"
                   >
-                    <Download className="w-3 h-3 text-white" />
-                    <span>Download</span>
+                    <ExternalLink className="w-3 h-3 text-white" />
+                    <span>View PDF</span>
                   </a>
                 ) : (
                   <div className="w-4 sm:w-12" />
@@ -151,7 +144,7 @@ export function ModalWindow({ id, title, size = "lg", children }: ModalWindowPro
             </motion.div>
           </div>
       )}
-    </AnimatePresence>
+    </>
   );
 }
 export default ModalWindow;

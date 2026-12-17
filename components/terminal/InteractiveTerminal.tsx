@@ -1,5 +1,8 @@
 "use client";
 
+import { answer } from "../tekinaAnswers";
+import { careerAnswer } from "../experience/career";
+import { MY_BOOKS } from "../books/collection";
 import React, { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { Terminal as TermIcon, ShieldAlert, Sparkles } from "lucide-react";
@@ -79,12 +82,12 @@ Recruiters: Type 'ask <your question>' to query Aniket's AI Knowledge Base! (e.g
   skills      - Key technical skills and expertise levels.
   experience  - View timeline of professional work experience.
   projects    - Listing of prominent software projects.
-  spotify     - View currently or recently played tracks.
-  leetcode    - Get competitive programming statistics.
-  github      - Fetch GitHub user information.
+  spotify     - View favorite tracks.
+  leetcode    - Last solved problem.
+  github      - Latest commit.
   quote       - Render an inspiring technical quote.
   books       - List of recommended books read.
-  uses        - Detailed desk setup and developer gear.
+  uses        - Open setup and gear from the dock.
   now         - Current focus and active goals.
   contact     - Display social channels and email details.
   clear       - Wipe terminal log history.
@@ -95,154 +98,28 @@ Recruiters: Type 'ask <your question>' to query Aniket's AI Knowledge Base! (e.g
         setHistory([]);
         return;
 
-      case "about":
-        output = `ANIKET UPADHYAY - Senior Full Stack Engineer.
-Obsessed with layout alignment, edge optimizations, and building interactive WebGL/Three.js environments.
-Currently crafting developer experiences at Vercel. Former engineer at Linear.
-Known for writing clean, database-normalized, fast production code.`;
-        break;
-
-      case "skills":
-        output = `Aniket Upadhyay's Primary Toolbelt:
-  - Frontend: Next.js 15, TypeScript, React 19, React Three Fiber, Three.js, Tailwind CSS
-  - Backend: Node.js, Express, Prisma ORM, MySQL, PostgreSQL, Redis, REST APIs, WebSockets
-  - DevOps: Docker, Kubernetes, AWS, Vercel Edge Server, CI/CD Actions`;
-        break;
-
-      case "experience":
-        output = `Work Experience:
-  1. Vercel (Senior Full Stack Engineer, 2024 - Present)
-     - Engineered edge caches and optimized React static compilation engines.
-  2. Linear (Product Engineer, 2022 - 2024)
-     - Implemented offline-first SQLite sync and accelerated editor query inputs to sub-8ms.`;
-        break;
-
-      case "projects":
-        output = `Featured Work:
-  1. OmniRAG (Cognitive search engine parsing PDFs, indexing vectors under 15ms).
-  2. Aura3D (LIGHTWEIGHT 3D CAD workspace supporting 100k polygon CAD imports at 60 FPS in-browser).
-  Type 'ask details about OmniRAG' or visit the Projects page for architecture diagrams.`;
-        break;
-
-      case "spotify":
-        try {
-          setIsPending(true);
-          const res = await fetch("http://localhost:5000/api/spotify/now-playing");
-          if (!res.ok) throw new Error();
-          const track = await res.json();
-          if (track.isPlaying) {
-            output = `🎵 Now Playing: ${track.title} by ${track.artist} (Album: ${track.album})`;
-          } else {
-            output = `🔇 Offline. Last played: ${track.title || "Unknown"} by ${track.artist || "Unknown"}`;
-          }
-        } catch {
-          output = "🔇 Offline. Last played: Synthwave Ambient loop (Spotify Cache refresh paused).";
-        } finally {
-          setIsPending(false);
-        }
-        break;
-
-      case "leetcode":
-        try {
-          setIsPending(true);
-          const res = await fetch("http://localhost:5000/api/stats/leetcode?username=aniket-upadhyay");
-          if (!res.ok) throw new Error();
-          const data = await res.json();
-          output = `LeetCode Profile Statistics (aniket-upadhyay):
-  - Ranking: #${data.ranking.toLocaleString()}
-  - Solved: ${data.solvedTotal} Total (Easy: ${data.solvedEasy}, Medium: ${data.solvedMedium}, Hard: ${data.solvedHard})
-  - Active Streak: ${data.streak} Days`;
-        } catch {
-          output = `LeetCode Profile Statistics (aniket-upadhyay):
-  - Ranking: #154,200
-  - Solved: 342 Total (Easy: 120, Medium: 180, Hard: 42)
-  - Active Streak: 5 Days (GraphQL fetch returned cache)`;
-        } finally {
-          setIsPending(false);
-        }
-        break;
-
-      case "github":
-        try {
-          setIsPending(true);
-          const res = await fetch("http://localhost:5000/api/stats/github?username=aniket-upadhyay");
-          if (!res.ok) throw new Error();
-          const data = await res.json();
-          output = `GitHub Profile (aniket-upadhyay):
-  - Repositories: ${data.publicRepos}
-  - Total Stars: ★${data.totalStars}
-  - Followers: ${data.followers} | Following: ${data.following}
-  - Active Commit Streak: ${data.streak} Days`;
-        } catch {
-          output = `GitHub Profile (aniket-upadhyay):
-  - Repositories: 15
-  - Total Stars: ★1,420
-  - Followers: 120 | Following: 80
-  - Active Commit Streak: 12 Days (Public API fallback cached)`;
-        } finally {
-          setIsPending(false);
-        }
-        break;
-
-      case "quote":
-        output = `"Simplicity is the ultimate sophistication." — Leonardo da Vinci`;
-        break;
-
       case "books":
-        output = `Currently reading / completed:
-  1. Designing Data-Intensive Applications by Martin Kleppmann (Status: COMPLETED - Rating: 5/5)
-  2. High Performance Browser Networking by Ilya Grigorik (Status: COMPLETED - Rating: 4.8/5)`;
+        output = MY_BOOKS.map(b => b.title + " by " + b.author).join("\n");
         break;
-
+      case "spotify":
+        output = "Jhol · Aur · Downers At Dusk";
+        break;
+      case "quote":
+        output = "Make it work, make it right, make it fast. — Kent Beck";
+        break;
       case "uses":
-        output = `Aniket's Toolbelt & Desktop Rig:
-  - Hardware: MacBook Pro M3 Max, Keychron Q1 Pro Mechanical, LG 34" Ultrawide.
-  - IDE: Cursor & VS Code (Customized Zen Mode).
-  - Terminal: Warp with JetBrains Mono font.`;
+        output = "Select Uses in the dock to explore my setup.";
         break;
-
-      case "now":
-        output = `What Aniket is focused on now:
-  - Reading: High Performance Browser Networking.
-  - Learning: Rust for WebAssembly and GPU shaders.
-  - Building: Distributed edge caching frameworks.
-  - Goal: Optimizing canvas renders for 60 FPS mobile layouts.`;
+      case "about": case "projects": case "experience": case "skills":
+      case "now": case "leetcode": case "github": case "contact": case "ask": {
+        const queries: Record<string,string> = {
+          about: "about Aniket", now: "current work", leetcode: "last leetcode problem",
+          github: "latest commit", ask: args || "about Aniket",
+        };
+        const question = queries[cmd] || cmd;
+        output = (careerAnswer(question) ?? await answer(question)).text;
         break;
-
-      case "contact":
-        output = `Let's connect:
-  - Email: admin@aniket.dev
-  - LinkedIn: linkedin.com/in/aniket-upadhyay
-  - GitHub: github.com/aniket-upadhyay
-  - Twitter: twitter.com/aniket_dev`;
-        break;
-
-      case "ask":
-        if (!args) {
-          output = "Please provide a query for the AI. Example: 'ask what is his engineering philosophy?'";
-          isError = true;
-          break;
-        }
-
-        try {
-          setIsPending(true);
-          isAI = true;
-          const res = await fetch("http://localhost:5000/api/stats/ai/ask", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question: args }),
-          });
-
-          if (!res.ok) throw new Error();
-          const data = await res.json();
-          output = data.answer;
-        } catch {
-          output = "AI Terminal is running on backup queries. (Fallback): Aniket is a Senior Full Stack Engineer at Vercel with expert skills in Next.js, R3F, Node, and Prisma.";
-        } finally {
-          setIsPending(false);
-        }
-        break;
-
+      }
       default:
         output = `Command not found: '${cmd}'. Type 'help' to see all available options.`;
         isError = true;
@@ -254,7 +131,7 @@ Known for writing clean, database-normalized, fast production code.`;
   return (
     <div
       onClick={handleTerminalClick}
-      className="w-full max-w-4xl mx-auto rounded-lg border border-white/10 bg-[#050505]/90 text-[#a1a1aa] font-mono text-xs shadow-2xl p-4 min-h-[450px] flex flex-col justify-between glass-panel cursor-text"
+      className="w-full [overflow-wrap:anywhere] max-w-4xl mx-auto rounded-lg border border-white/10 bg-[#050505]/90 text-[#a1a1aa] font-mono text-xs shadow-2xl p-4 min-h-[450px] flex flex-col justify-between glass-panel cursor-text"
     >
       {/* Terminal Title Bar */}
       <div className="flex items-center justify-between border-b border-white/5 pb-2 mb-4">
@@ -267,7 +144,7 @@ Known for writing clean, database-normalized, fast production code.`;
           <TermIcon className="w-3 h-3" />
           <span>aniket-upadhyay@terminal: ~</span>
         </div>
-        <div className="w-12" /> {/* spacer */}
+        <div className="hidden sm:block w-12" /> {/* spacer */}
       </div>
 
       {/* Terminal Output Log */}
@@ -275,8 +152,8 @@ Known for writing clean, database-normalized, fast production code.`;
         {history.map((entry, i) => (
           <div key={i} className="space-y-1">
             {entry.input && (
-              <div className="flex items-center gap-1.5 text-white">
-                <span className="text-[#eb6e00]">aniket-upadhyay@terminal:~$</span>
+              <div className="flex flex-wrap items-center gap-1.5 text-white">
+                <span className="text-[#eb6e00]"><span className="hidden sm:inline">aniket-upadhyay@terminal</span>:~$</span>
                 <span>{entry.input}</span>
               </div>
             )}
@@ -308,15 +185,15 @@ Known for writing clean, database-normalized, fast production code.`;
 
       {/* Terminal Command Input Line */}
       <div className="flex items-center gap-1.5 border-t border-white/5 pt-2">
-        <span className="text-[#eb6e00] font-bold">aniket-upadhyay@terminal:~$</span>
+        <span className="text-[#eb6e00] font-bold"><span className="hidden sm:inline">aniket-upadhyay@terminal</span>:~$</span>
         <input
-          ref={inputRef}
+          aria-label="Terminal command" ref={inputRef}
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
           onKeyDown={handleKeyDown}
           disabled={isPending}
-          className="flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 p-0"
+          className="min-w-0 flex-1 bg-transparent border-none outline-none text-white font-mono text-xs focus:ring-0 p-0"
           autoComplete="off"
           autoCorrect="off"
           autoCapitalize="off"

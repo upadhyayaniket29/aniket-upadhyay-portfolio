@@ -8,17 +8,18 @@ export async function GET() {
     const [userRes, reposRes, contribRes] = await Promise.all([
       fetch(`https://api.github.com/users/${username}`, {
         headers: { Accept: "application/vnd.github.v3+json", "User-Agent": "Portfolio-App" },
-        cache: "no-store",
+        signal: AbortSignal.timeout(5000), next: { revalidate: 600 },
       }),
       fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=100`, {
         headers: { Accept: "application/vnd.github.v3+json", "User-Agent": "Portfolio-App" },
-        cache: "no-store",
+        signal: AbortSignal.timeout(5000), next: { revalidate: 600 },
       }),
       fetch(`https://github-contributions-api.jogruber.de/v4/${username}?y=last`, {
-        cache: "no-store",
+        signal: AbortSignal.timeout(5000), next: { revalidate: 600 },
       }),
     ]);
 
+    if (!userRes.ok || !reposRes.ok || !contribRes.ok) return NextResponse.json({ offline: true });
     const userData = userRes.ok ? await userRes.json() : {};
     const fetchedRepos = reposRes.ok ? await reposRes.json() : [];
     const contribData = contribRes.ok ? await contribRes.json() : {};
@@ -93,21 +94,16 @@ export async function GET() {
 
     return NextResponse.json({
       username,
-      publicRepos: userData.public_repos ?? (Array.isArray(fetchedRepos) ? fetchedRepos.length : 54),
-      followers: userData.followers ?? 24,
-      totalStars: totalStars || 20,
-      totalContributions: totalContributions || 348,
-      streak: streak || 7,
+      publicRepos: userData.public_repos,
+      followers: userData.followers,
+      totalStars,
+      totalContributions,
+      streak,
       repos: topRepos,
-      languages: languages.length > 0 ? languages : [
-        { name: "HTML", percentage: 35, color: "#e34c26" },
-        { name: "JavaScript", percentage: 30, color: "#f7df1e" },
-        { name: "CSS", percentage: 20, color: "#563d7c" },
-        { name: "TypeScript", percentage: 15, color: "#eb6e00" },
-      ],
+      languages,
       contributions,
     });
-  } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch {
+    return NextResponse.json({ offline: true });
   }
 }

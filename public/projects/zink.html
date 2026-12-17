@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zink · Interactive demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;background:radial-gradient(ellipse at top,#332237,#08090e 75%);color:white;font:16px/1.5 system-ui;min-height:100dvh}
+main{width:min(92%,640px);background:#15151d;border-radius:24px;border:1px solid #ffffff22;padding:22px;box-shadow:0 26px 50px #0007}
+header,form{display:flex;justify-content:space-between;align-items:center;gap:8px}
+b{font-size:28px;color:#efa4ff}small{color:#ccc}button,input,select{background:#282732;color:white;border:none;border-radius:12px;padding:12px;font:inherit}button,select{cursor:pointer}button{background:#ff923c;color:black}input{flex:1;min-width:0}
+#log{height:45dvh;overflow:auto;padding:14px 0;margin:18px 0;border-block:1px solid #ffffff14}
+p{padding:12px 16px;width:fit-content;max-width:86%;overflow-wrap:anywhere;border-radius:17px 17px 17px 2px;background:#343243}
+.mine{margin-left:auto;background:#894aaa;border-radius:17px 17px 2px}
+label{display:block;margin:14px 0}select{padding:6px}
+</style>
+<main><header><b>Zink</b><small>Local chat demo</small></header>
+<label>Send as <select id="sender"><option>Aniket</option><option>Mira</option></select></label>
+<small>Switch names to try both sides. Messages stay in this tab.</small>
+<div id="log" role="log"></div>
+<form><input placeholder="Write a message…" aria-label="Message" required maxlength="400"><button>Send</button></form></main>
+<script>
+const messages=[["Mira","Did you see the new portfolio?"],["Aniket","Yes! Try the radio in Now."],["Mira","Found it. Love the sunset!"]];
+const log=document.querySelector('#log'),sender=document.querySelector('select'),input=document.querySelector('input');
+function render(){
+ log.replaceChildren();
+ for(const [name,message] of messages){
+ const bubble=document.createElement('p');
+ if(name===sender.value)bubble.className='mine';
+ bubble.textContent=name+' · '+message; log.append(bubble);
+ }
+ log.scrollTop=log.scrollHeight;
+}
+sender.onchange=render;
+document.querySelector('form').onsubmit=e=>{e.preventDefault();if(!input.value.trim())return;messages.push([sender.value,input.value.trim()]);input.value='';render();input.focus()};
+render()
+</script></html>

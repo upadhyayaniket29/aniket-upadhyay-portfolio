@@ -19,7 +19,7 @@ async function getAccessToken() {
       grant_type: "refresh_token",
       refresh_token: REFRESH_TOKEN || "",
     }),
-    next: { revalidate: 0 },
+    signal: AbortSignal.timeout(4000), cache: "no-store",
   });
   return res.json();
 }
@@ -30,13 +30,7 @@ export async function GET() {
     return NextResponse.json({
       isPlaying: false,
       offline: true,
-      track: {
-        name: "Blinding Lights",
-        artist: "The Weeknd",
-        album: "After Hours",
-        albumArt: null,
-        url: "https://open.spotify.com",
-      },
+      track: null,
     });
   }
 
@@ -46,7 +40,7 @@ export async function GET() {
     // Try currently playing first
     const nowRes = await fetch(NOW_PLAYING_URL, {
       headers: { Authorization: `Bearer ${access_token}` },
-      next: { revalidate: 0 },
+      signal: AbortSignal.timeout(4000), cache: "no-store",
     });
 
     if (nowRes.status === 200) {
@@ -69,7 +63,7 @@ export async function GET() {
     // Fallback: recently played
     const recentRes = await fetch(RECENTLY_PLAYED_URL, {
       headers: { Authorization: `Bearer ${access_token}` },
-      next: { revalidate: 0 },
+      signal: AbortSignal.timeout(4000), cache: "no-store",
     });
 
     if (recentRes.status === 200) {

@@ -51,37 +51,6 @@ export function GitHubActivityCard() {
   const [monthOffset, setMonthOffset] = useState(0);
 
   // Generate realistic contribution matrix based on repo activity
-  const generateContributions = (): ContributionDay[] => {
-    const data: ContributionDay[] = [];
-    const today = new Date();
-    const startDate = new Date();
-    startDate.setDate(today.getDate() - 140); // 20 weeks
-
-    const cur = new Date(startDate);
-    while (cur <= today) {
-      const dateStr = cur.toISOString().split("T")[0];
-      const dayOfWeek = cur.getDay();
-
-      const dateHash = dateStr.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-      const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-      
-      let count = 0;
-      if (dateHash % 3 !== 0) {
-        count = isWeekend ? (dateHash % 4) : ((dateHash % 9) + 1);
-      }
-
-      let level: 0 | 1 | 2 | 3 | 4 = 0;
-      if (count > 0 && count <= 2) level = 1;
-      else if (count > 2 && count <= 5) level = 2;
-      else if (count > 5 && count <= 8) level = 3;
-      else if (count > 8) level = 4;
-
-      data.push({ date: dateStr, count, level });
-      cur.setDate(cur.getDate() + 1);
-    }
-    return data;
-  };
-
   const fetchData = async () => {
     setLoading(true);
     setError(false);
@@ -106,7 +75,7 @@ export function GitHubActivityCard() {
             }))
           );
         } else {
-          setDays(generateContributions());
+          setError(true);
         }
 
         if (Array.isArray(data.repos) && data.repos.length > 0) {
@@ -119,17 +88,8 @@ export function GitHubActivityCard() {
       } else {
         throw new Error("API response error");
       }
-    } catch (err) {
-      console.warn("GitHub API fallback active:", err);
-      const generated = generateContributions();
-      setStats({
-        publicRepos: 15,
-        followers: 0,
-        totalContributions: generated.reduce((acc, d) => acc + d.count, 0),
-        currentStreak: 5,
-        totalStars: 4,
-      });
-      setDays(generated);
+    } catch {
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -183,6 +143,17 @@ export function GitHubActivityCard() {
   };
 
   const dayHeaders = ["S", "M", "T", "W", "T", "F", "S"];
+
+  if (!stats || error) return (
+    <section>
+      <div>
+        <a className="flex items-center justify-between text-white hover:text-orange-400" target="_blank"
+          rel="noopener noreferrer" href={`https://github.com/${username}/`}>
+          <span>GitHub · @{username}</span><ExternalLink size={18}/>
+        </a>
+      </div>
+    </section>
+  );
 
   return (
     <section className="relative z-20 w-full max-w-[1200px] mx-auto px-6 md:px-12 py-12">

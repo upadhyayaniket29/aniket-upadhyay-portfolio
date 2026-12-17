@@ -20,6 +20,7 @@ export default function TopBarHeaderV2() {
         return "Experience";
       case "books":
       case "reading":
+        return "Library";
       case "blogs":
         return "Blogs";
       case "resume":

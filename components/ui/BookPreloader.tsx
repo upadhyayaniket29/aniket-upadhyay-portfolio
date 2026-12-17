@@ -49,7 +49,7 @@ export function BookPreloader() {
         style={{ fontFamily: "'Inter', sans-serif" }}
       >
         {/* Ambient Film Grain & Soft Warm Orange Glow Spotlight */}
-        <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.035] pointer-events-none" />
+        <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.035] pointer-events-none" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[750px] bg-[#eb6e00]/12 rounded-full blur-[170px] pointer-events-none animate-pulse" />
 
         {/* Top Header */}

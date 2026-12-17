@@ -104,7 +104,7 @@ export default function CinematicPreloader() {
           className="fixed inset-0 z-[9999999] bg-[#050505] flex flex-col items-center justify-between p-6 sm:p-12 select-none overflow-hidden"
         >
           {/* Ambient Film Grain & Soft Orange Glow */}
-          <div className="absolute inset-0 bg-[url('/noise.png')] opacity-[0.03] pointer-events-none" />
+          <div className="absolute inset-0 bg-[url('/noise.svg')] opacity-[0.03] pointer-events-none" />
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[750px] bg-[#eb6e00]/10 rounded-full blur-[160px] pointer-events-none" />
 
           {/* Top Status & Brand Header */}

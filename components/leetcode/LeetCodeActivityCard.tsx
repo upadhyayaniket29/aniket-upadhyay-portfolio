@@ -49,20 +49,8 @@ export function LeetCodeActivityCard() {
     const cur = new Date(startDate);
     while (cur <= today) {
       const dateStr = cur.toISOString().split("T")[0];
-      const unixTime = Math.floor(cur.getTime() / 1000).toString();
-      
-      let count = 0;
-      if (calendarData && calendarData[unixTime] !== undefined) {
-        count = calendarData[unixTime];
-      } else {
-        const hash = dateStr.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
-        const dayOfWeek = cur.getDay();
-        const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
-        if (hash % 3 !== 0) {
-          count = isWeekend ? (hash % 3) : ((hash % 7) + 1);
-        }
-      }
-
+      const unixTime = Date.parse(dateStr) / 1000;
+      const count = calendarData?.[unixTime] ?? 0;
       let level: 0 | 1 | 2 | 3 | 4 = 0;
       if (count > 0 && count <= 2) level = 1;
       else if (count > 2 && count <= 4) level = 2;
@@ -82,43 +70,15 @@ export function LeetCodeActivityCard() {
       const res = await fetch("/api/leetcode");
       if (res.ok) {
         const data = await res.json();
-        setStats({
-          username: data.username || username,
-          totalSolved: data.totalSolved || 185,
-          totalQuestions: data.totalQuestions || 3300,
-          easySolved: data.easySolved || 72,
-          totalEasy: data.totalEasy || 820,
-          mediumSolved: data.mediumSolved || 98,
-          totalMedium: data.totalMedium || 1700,
-          hardSolved: data.hardSolved || 15,
-          totalHard: data.totalHard || 750,
-          acceptanceRate: data.acceptanceRate || 64.2,
-          ranking: data.ranking || 142500,
-          contributionPoints: data.contributionPoints || 450,
-        });
-
+        if (data.status !== "success") throw new Error("Activity unavailable");
+        setStats(data);
         const matrix = generateLeetCodeMatrix(data.submissionCalendar);
         setDays(matrix);
       } else {
         throw new Error("Failed to load LeetCode API");
       }
-    } catch (err) {
-      console.warn("LeetCode API fallback active:", err);
-      setStats({
-        username,
-        totalSolved: 185,
-        totalQuestions: 3300,
-        easySolved: 72,
-        totalEasy: 820,
-        mediumSolved: 98,
-        totalMedium: 1700,
-        hardSolved: 15,
-        totalHard: 750,
-        acceptanceRate: 64.2,
-        ranking: 142500,
-        contributionPoints: 450,
-      });
-      setDays(generateLeetCodeMatrix());
+    } catch {
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -172,10 +132,21 @@ export function LeetCodeActivityCard() {
 
   const dayHeaders = ["S", "M", "T", "W", "T", "F", "S"];
 
-  const totalSolved = stats?.totalSolved || 185;
-  const easySolved = stats?.easySolved || 72;
-  const mediumSolved = stats?.mediumSolved || 98;
-  const hardSolved = stats?.hardSolved || 15;
+  const totalSolved = stats?.totalSolved ?? 0;
+  const easySolved = stats?.easySolved ?? 0;
+  const mediumSolved = stats?.mediumSolved ?? 0;
+  const hardSolved = stats?.hardSolved ?? 0;
+
+  if (!stats || error) return (
+    <section>
+      <div>
+        <a className="flex items-center justify-between text-white hover:text-orange-400" target="_blank"
+          rel="noopener noreferrer" href={`https://leetcode.com/u/${username}/`}>
+          <span>LeetCode · @{username}</span><ExternalLink size={18}/>
+        </a>
+      </div>
+    </section>
+  );
 
   return (
     <section className="relative z-20 w-full max-w-[1200px] mx-auto px-6 md:px-12 py-6">
@@ -227,7 +198,7 @@ export function LeetCodeActivityCard() {
             )}
 
             <a 
-              href={`https://leetcode.com/${username}/`}
+              href={`https://leetcode.com/u/${username}/`}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#fea116]/10 hover:bg-[#fea116]/20 text-[#fea116] border border-[#fea116]/30 transition-all text-xs font-mono group"
@@ -257,7 +228,7 @@ export function LeetCodeActivityCard() {
               <Zap className="w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />
             </div>
             <span className="text-2xl font-bold text-white font-display">
-              {stats?.acceptanceRate || 64.2}%
+              {stats?.acceptanceRate ?? 0}%
             </span>
             <span className="text-[10px] text-emerald-400 font-mono mt-0.5">Submission accuracy</span>
           </div>
@@ -270,7 +241,7 @@ export function LeetCodeActivityCard() {
             <span className="text-2xl font-bold text-white font-display">
               Top 15%
             </span>
-            <span className="text-[10px] text-zinc-400 font-mono mt-0.5">Rank ~{(stats?.ranking || 142500).toLocaleString()}</span>
+            <span className="text-[10px] text-zinc-400 font-mono mt-0.5">Rank ~{(stats?.ranking ?? 0).toLocaleString()}</span>
           </div>
 
           <div className="p-4 rounded-xl bg-white/[0.02] border border-white/5 hover:border-purple-500/30 transition-all duration-300 flex flex-col justify-between group">
@@ -279,7 +250,7 @@ export function LeetCodeActivityCard() {
               <Award className="w-4 h-4 text-purple-400 group-hover:scale-110 transition-transform" />
             </div>
             <span className="text-2xl font-bold text-white font-display">
-              {stats?.contributionPoints || 450}+
+              {stats?.contributionPoints ?? 0}+
             </span>
             <span className="text-[10px] text-purple-300 font-mono mt-0.5">Contribution pts</span>
           </div>
@@ -292,12 +263,12 @@ export function LeetCodeActivityCard() {
           <div className="p-4 rounded-xl bg-emerald-500/[0.03] border border-emerald-500/15 space-y-2">
             <div className="flex justify-between items-center text-xs font-mono">
               <span className="text-emerald-400 font-bold uppercase tracking-wider">Easy</span>
-              <span className="text-white font-bold">{easySolved} <span className="text-zinc-500 font-normal">/ {stats?.totalEasy || 820}</span></span>
+              <span className="text-white font-bold">{easySolved} <span className="text-zinc-500 font-normal">/ {stats?.totalEasy ?? 0}</span></span>
             </div>
             <div className="w-full h-2 rounded-full bg-white/5 overflow-hidden">
               <div 
                 className="h-full rounded-full bg-[#00B8A3] shadow-[0_0_10px_rgba(0,184,163,0.6)] transition-all duration-500" 
-                style={{ width: `${Math.min(100, Math.round((easySolved / (stats?.totalEasy || 820)) * 100 * 3))}%` }}
+                style={{ width: `${Math.min(100, Math.round((easySolved / (stats?.totalEasy ?? 0)) * 100))}%` }}
               />
             </div>
           </div>
@@ -306,12 +277,12 @@ export function LeetCodeActivityCard() {
           <div className="p-4 rounded-xl bg-amber-500/[0.03] border border-amber-500/15 space-y-2">
             <div className="flex justify-between items-center text-xs font-mono">
               <span className="text-amber-400 font-bold uppercase tracking-wider">Medium</span>
-              <span className="text-white font-bold">{mediumSolved} <span className="text-zinc-500 font-normal">/ {stats?.totalMedium || 1700}</span></span>
+              <span className="text-white font-bold">{mediumSolved} <span className="text-zinc-500 font-normal">/ {stats?.totalMedium ?? 0}</span></span>
             </div>
             <div className="w-full h-2 rounded-full bg-white/5 overflow-hidden">
               <div 
                 className="h-full rounded-full bg-[#FFC01E] shadow-[0_0_10px_rgba(255,192,30,0.6)] transition-all duration-500" 
-                style={{ width: `${Math.min(100, Math.round((mediumSolved / (stats?.totalMedium || 1700)) * 100 * 4))}%` }}
+                style={{ width: `${Math.min(100, Math.round((mediumSolved / (stats?.totalMedium ?? 0)) * 100))}%` }}
               />
             </div>
           </div>
@@ -320,12 +291,12 @@ export function LeetCodeActivityCard() {
           <div className="p-4 rounded-xl bg-rose-500/[0.03] border border-rose-500/15 space-y-2">
             <div className="flex justify-between items-center text-xs font-mono">
               <span className="text-rose-400 font-bold uppercase tracking-wider">Hard</span>
-              <span className="text-white font-bold">{hardSolved} <span className="text-zinc-500 font-normal">/ {stats?.totalHard || 750}</span></span>
+              <span className="text-white font-bold">{hardSolved} <span className="text-zinc-500 font-normal">/ {stats?.totalHard ?? 0}</span></span>
             </div>
             <div className="w-full h-2 rounded-full bg-white/5 overflow-hidden">
               <div 
                 className="h-full rounded-full bg-[#FF375F] shadow-[0_0_10px_rgba(255,55,95,0.6)] transition-all duration-500" 
-                style={{ width: `${Math.min(100, Math.round((hardSolved / (stats?.totalHard || 750)) * 100 * 6))}%` }}
+                style={{ width: `${Math.min(100, Math.round((hardSolved / (stats?.totalHard ?? 0)) * 100))}%` }}
               />
             </div>
           </div>

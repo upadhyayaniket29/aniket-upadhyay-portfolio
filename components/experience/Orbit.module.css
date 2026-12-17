@@ -1,0 +1,87 @@
+.wrap {container-type:inline-size;font:400 15px/1.45 Outfit,sans-serif;color:#f7f4ef}
+.wrap button {transform:none!important}
+.wrap button:focus-visible {outline:2px solid #ff9849;outline-offset:3px;border-radius:10px}
+.heading,.nav,.nav small,.heading button,.nav button,.skills {display:flex;align-items:center;gap:9px}
+.heading {justify-content:space-between;margin:0 0 19px;flex-wrap:wrap}
+.heading small,.nav small,.wrap time {font:11px/1.4 var(--font-mono),monospace;color:#ff9949;letter-spacing:.07em}
+.heading h2,.detail h3 {font:400 clamp(42px,6.8cqw,68px)/1.08 Instrument,serif;letter-spacing:-.028em;margin-top:6px}
+.wrap em {color:#ff913c}
+.heading button,.nav button {justify-content:center;padding:0 14px;height:39px;background:linear-gradient(#292929,#171717);border:1px solid #444;border-radius:12px;font-size:13px}
+.heading button:hover,.nav button:hover {border-color:#f58633}
+.chart {display:grid;grid-template-columns:1.53fr 1fr;align-items:center;background:#0a0a0c;border:1px solid #ffffff1c;border-radius:22px;overflow:hidden}
+.space {
+  container-type:inline-size;position:relative;isolation:isolate;aspect-ratio:1;width:100%;
+  background:radial-gradient(ellipse at center,#60270655,transparent 62%),
+    linear-gradient(145deg,transparent 24%,#321d1938 38%,#96532e24 45%,#391c0e30 52%,transparent 65%);
+}
+.space::before,.sun::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='440'%3E%3Cfilter id='nebula'%3E%3CfeTurbulence baseFrequency='.026' numOctaves='6' type='fractalNoise' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23nebula)'/%3E%3C/svg%3E");
+  opacity:.23;mix-blend-mode:screen;
+}
+.space::before {mask:linear-gradient(145deg,transparent 25%,black 47%,transparent 66%)}
+.stars {position:absolute;inset:0;width:100%;height:100%;animation:revolve 270s linear infinite;mask:radial-gradient(black 60%,transparent 71%)}
+.sun {
+  position:absolute;inset:35%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 42% 38%,#fff4bc,#ffb038 47%,#fa6705 70%,#fff4a6 75%);
+  color:#431702;font:400 5.2cqw/.97 Instrument,serif;letter-spacing:-.03em;
+  box-shadow:inset 0 0 6px #fff8a3,0 0 6px #ffb021,0 0 24px #ff7100ad,0 0 70px #ff660059;
+}
+.sun::before {border-radius:50%;mix-blend-mode:multiply;opacity:.57;background-size:36%}
+.sun em {color:inherit;font-size:6.1cqw}
+.orbit {
+  position:absolute;width:var(--size);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;
+  border-radius:50%;border:1px solid #ffdfbb27;pointer-events:none;
+}
+.orbit[data-selected=true] {border-color:#ff872776;z-index:1}
+.axis {position:absolute;inset:0;rotate:var(--angle);animation:revolve 145s linear infinite}
+.anchor {position:absolute;top:50%;left:100%;translate:-50% -50%;rotate:calc(-1 * var(--angle));animation:revolve 145s linear infinite reverse}
+@keyframes revolve {to{transform:rotate(1turn)}}
+.space[data-playing=false] :is(.axis,.anchor,.stars),.space:has(.planet:is(:hover,:focus-visible)) :is(.axis,.anchor,.stars) {animation-play-state:paused}
+.planet {position:relative;display:grid;place-items:center;pointer-events:auto;width:max(40px,10cqw);height:max(40px,10cqw)}
+.planet span,.route button>span {
+  display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 32% 24%,#fff9,transparent 27%),radial-gradient(circle at 34% 30%,var(--color) 15%,transparent 72%),
+    repeating-linear-gradient(-22deg,var(--color) 0 3px,color-mix(in srgb,var(--color) 78%,#110f15) 5px 8px);
+  color:#120e0c;font:700 12px var(--font-mono),monospace;
+}
+.planet span {
+  width:8cqw;height:8cqw;font-size:max(10px,2.5cqw);
+  box-shadow:inset -1.2cqw -1cqw 1.6cqw #0b050ba6,inset 1px 1px 2px #fff9,0 0 15px #000;
+}
+.planet:is(:hover,[aria-pressed=true]) span {outline:1px solid var(--color);outline-offset:4px;filter:drop-shadow(0 0 7px var(--color))}
+.planet b {position:absolute;top:104%;white-space:nowrap;color:#fff;font:400 clamp(10px,2.4cqw,14px) Outfit,sans-serif;text-shadow:0 1px 4px black,0 0 6px black}
+.planet[aria-pressed=true] b {color:#ffb270}
+.route {padding:12px;margin:0;background:#ffffff03;border-left:1px solid #ffffff10;list-style:none}
+.route li {position:relative}
+.route li:not(:last-child)::after {content:"";position:absolute;top:calc(50% + 16px);height:calc(100% - 32px);width:1px;left:27px;background:linear-gradient(#ff912f91,#ffffff26);pointer-events:none}
+.route button {display:flex;align-items:center;gap:14px;padding:10px 12px;width:100%;text-align:left;border:1px solid transparent;border-radius:13px;font-size:13px;color:#c3c0be}
+.route button>span {width:29px;height:29px;flex:none;font-size:11px}
+.route strong {font-size:16px;font-weight:400;color:white}
+.route time {color:#a7a3a0;font-size:10px;letter-spacing:.025em}
+.route button:hover {background:#ffffff08}
+.route button[aria-pressed=true] {border-color:#eb6e005c;background:linear-gradient(110deg,#f677001c,transparent)}
+.route button[aria-pressed=true] :is(strong,time) {color:#ffa45a}
+.detail {margin-top:16px;padding:22px;border-radius:18px;border:1px solid #ffffff18;background:linear-gradient(120deg,#211914,#131313 56%)}
+.nav small {margin-right:auto}
+.nav button {width:39px;padding:0}
+.detail h3 {font-size:clamp(32px,4.6cqw,46px);margin-bottom:8px}
+.detail p {color:#ddd;font-weight:300;line-height:1.65;margin:14px 0;max-width:78ch}
+.skills {flex-wrap:wrap}
+.skills span {font-size:12px;padding:5px 10px;border-radius:8px;background:#ffffff06;border:1px solid #ffffff18}
+@container(max-width:735px){
+  .chart {grid-template-columns:1fr}
+  .space {max-width:510px;justify-self:center}
+  .route {border-left:0;border-top:1px solid #ffffff18;padding:7px}
+  .route button {padding:7px 12px;gap:12px}
+  .route button div {line-height:1.35}
+  .detail {padding:16px}
+  .heading h2 {font-size:clamp(32px,8cqw,49px)}
+  .heading button {font-size:12px;padding:0 9px}
+}
+@container(max-width:420px){
+  .heading small {font-size:9px}
+  .heading button {font-size:11px;gap:4px}
+  .heading h2 {font-size:30px}
+  .planet b {top:89%}
+}
